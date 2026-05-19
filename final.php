@@ -7,12 +7,13 @@ session_destroy();
 <html lang="es">
 <head>
  <meta charset="UTF-8">
- <title>Acceso Recuperado</title>
+ <title>¡Acceso Recuperado!</title>
  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
- <div class="contenedor">
- <h1>👑 ¡SISTEMA RESTAURADO CON ÉXITO! 👑</h1>
+ <div class="contenedor text-center">
+ <h1>🏆 ¡SISTEMA RESTAURADO! 🏆</h1>
+ 
  <p> 🎉Has desbloqueado todos los niveles del servidor perdido.
  Los archivos han sido restaurados correctamente.</p>
  

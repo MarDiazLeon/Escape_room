@@ -46,6 +46,43 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         header("Refresh: 3; url=juego.php");
     }
 }
+// Configuración dinámica para los 4 niveles del Escape Room
+if ($nivel == 1) {
+    $imagen_fondo = "escenario1.jpg"; 
+    $top_objeto = "45%";  
+    $left_objeto = "60%"; 
+    $ancho_objeto = "60px";
+    $alto_objeto = "60px";
+} 
+else if ($nivel == 2) {
+    $imagen_fondo = "escenario2.jpg";
+    $top_objeto = "35%";  
+    $left_objeto = "40%"; 
+    $ancho_objeto = "65px";
+    $alto_objeto = "65px";
+} 
+else if ($nivel == 3) {
+    $imagen_fondo = "escenario3.jpg"; 
+    $top_objeto = "50%";  
+    $left_objeto = "70%"; 
+    $ancho_objeto = "55px";
+    $alto_objeto = "55px";
+} 
+else if ($nivel == 4) {
+    $imagen_fondo = "escenario4.jpg"; 
+    $top_objeto = "25%";  
+    $left_objeto = "30%"; 
+    $ancho_objeto = "70px";
+    $alto_objeto = "70px";
+} 
+else {
+    // Caso de respaldo por si acaso
+    $imagen_fondo = "escenario1.jpg";
+    $top_objeto = "50%";
+    $left_objeto = "50%";
+    $ancho_objeto = "50px";
+    $alto_objeto = "50px";
+}
 
 // Consultar la pista actual
 $sql = "SELECT * FROM pistas WHERE orden = $nivel";
@@ -62,7 +99,7 @@ $pista = $resultado->fetch_assoc();
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Escape Room</title>
+    <title>Escape Room - El Servidor Perdido</title>
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -76,12 +113,26 @@ $pista = $resultado->fetch_assoc();
         <?php endif; ?>
 
         <h1>⚔️ EL SERVIDOR PERDIDO 🛡️</h1>
+
+        <div class="escenario-investigacion" style="background-image: url('<?php echo $imagen_fondo; ?>');">
+            <div class="objeto-oculto" onclick="revelarPista()" style="
+                top: <?php echo $top_objeto; ?>; 
+                left: <?php echo $left_objeto; ?>; 
+                width: <?php echo $ancho_objeto; ?>; 
+                height: <?php echo $alto_objeto; ?>;">
+            </div>
+        </div>
         
         <div class="pista-box">
             <h2>👾 NIVEL <?php echo $pista['orden']; ?></h2>
-            <hr style="border-color: #33ff33; margin-bottom: 15px;">
+            <hr style="border-color: #33ff33; margin-bottom: 10px;">
+            <p id="instruccion-analisis" style="text-align: center; color: #ffcc00; font-weight: bold;">
+                ⚠️ USA EL CURSOR SOBRE LA IMAGEN PARA INVESTIGAR EL ENTORNO...
+            </p>
+            <div id="contenido-pista" style="display: none;">
             <p>🔍 <strong>Pista encontrada:</strong></p>
             <p>💬 <?php echo $pista['pregunta']; ?></p>
+        </div>
         </div>
 
         <form method="POST" action="juego.php" onsubmit="return validarFormulario();">
@@ -91,6 +142,12 @@ $pista = $resultado->fetch_assoc();
 
     </div> 
 
-    <script src="script.js"></script>
+    <script>
+        function revelarPista() {
+            document.getElementById('instruccion-analisis').style.display = 'none';
+            document.getElementById('contenido-pista').style.display = 'block';
+            document.querySelector('.pista-box').style.borderColor = '#ffcc00';
+        }
+    </script>
 </body>
 </html>
